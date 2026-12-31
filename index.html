@@ -15,7 +15,7 @@
 
 body {
   font-family: Georgia, serif;
-  background: #090e29;
+  background: linear-gradient(160deg,#080d29,#17163f,#39234e);
   color: white;
   min-height: 100vh;
   overflow-x: hidden;
@@ -26,15 +26,15 @@ body {
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(white 1px, transparent 1px),
-    radial-gradient(#f6c8e1 1px, transparent 1px);
-  background-size: 45px 45px, 90px 90px;
-  animation: stars 4s infinite alternate;
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(#f6c8e1 1px,transparent 1px);
+  background-size: 45px 45px,90px 90px;
+  animation: twinkle 4s infinite alternate;
 }
 
-@keyframes stars {
-  from { opacity: .3; }
-  to { opacity: 1; }
+@keyframes twinkle {
+  from {opacity:.3}
+  to {opacity:.9}
 }
 
 section {
@@ -45,7 +45,7 @@ section {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  padding: 30px 22px;
+  padding: 40px 20px;
   text-align: center;
 }
 
@@ -59,14 +59,14 @@ section {
 }
 
 @keyframes float {
-  50% { transform: translateY(-15px); }
+  50% {transform:translateY(-15px)}
 }
 
 h1 {
   color: #ffe0ad;
-  font-size: clamp(34px, 9vw, 55px);
+  font-size: clamp(35px,9vw,55px);
   margin: 20px 0;
-  text-shadow: 0 0 20px #e9a8d2;
+  text-shadow: 0 0 25px #e9a8d2;
 }
 
 .subtitle {
@@ -84,11 +84,11 @@ button {
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
-  margin: 15px 5px;
+  margin: 18px 5px;
 }
 
 button:active {
-  transform: scale(.95);
+  transform: scale(.96);
 }
 
 .card {
@@ -103,7 +103,7 @@ button:active {
 }
 
 .name {
-  font-size: 27px;
+  font-size: 28px;
   color: #ffbad7;
   font-style: italic;
   margin: 15px;
@@ -133,26 +133,32 @@ button:active {
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.countdown {
-  color: #ffcfdf;
-  font-size: 20px;
-  margin: 25px 0;
-  letter-spacing: 3px;
+.spotify {
+  margin-top: 25px;
+  text-align: left;
 }
 
-.music {
-  position: fixed;
-  z-index: 10;
-  bottom: 18px;
-  right: 15px;
-  background: #f5c5dc;
-  padding: 12px 17px;
-  border-radius: 30px;
-  font-size: 12px;
+.spotify-title {
+  color: #ffcee2;
+  font-size: 13px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+iframe {
+  border: none;
+  width: 100%;
+  border-radius: 12px;
 }
 
 footer {
@@ -162,17 +168,17 @@ footer {
   margin-top: 35px;
 }
 
+.heart {
+  font-size: 30px;
+  color: #ffb5d2;
+  margin: 20px;
+}
+
 canvas {
   position: fixed;
   inset: 0;
   z-index: 5;
   pointer-events: none;
-}
-
-.heart {
-  font-size: 27px;
-  color: #ffb5d2;
-  margin: 20px;
 }
 </style>
 </head>
@@ -182,34 +188,33 @@ canvas {
 <div id="stars"></div>
 <canvas id="fireworks"></canvas>
 
-<!-- GANTI DENGAN FILE MP3 LAGU -->
-<audio id="song" loop>
-  <source src="lilin-kecil.mp3" type="audio/mpeg">
-</audio>
+<!-- OPENING PAGE -->
 
-<!-- HALAMAN PEMBUKA -->
 <section id="opening">
 
   <div class="moon">🌙</div>
 
-  <p class="subtitle">A LITTLE SURPRISE FOR SOMEONE SPECIAL</p>
+  <p class="subtitle">
+    A LITTLE SURPRISE FOR SOMEONE SPECIAL
+  </p>
 
-  <h1>Hello, Biyy Sayang</h1>
+  <h1>Hello,<br>Biyy Sayang</h1>
 
   <p style="color:#e9cce9;line-height:2">
     Before the year begins,<br>
     there's something I want you to read.
   </p>
 
-  <div style="margin-top:30px">
-    <button onclick="start()">Open Your Surprise 💌</button>
-  </div>
+  <button onclick="start()">
+    Open Your Surprise 💌
+  </button>
 
   <footer>MADE WITH LOVE · 2027</footer>
 
 </section>
 
-<!-- HALAMAN UTAMA -->
+<!-- MAIN PAGE -->
+
 <section id="main">
 
   <div class="moon">🌙</div>
@@ -261,6 +266,21 @@ canvas {
 
     <div class="divider"></div>
 
+    <div class="spotify">
+
+      <div class="spotify-title">
+        🎵 A SONG FOR YOU
+      </div>
+
+      <iframe
+        src="https://open.spotify.com/embed/track/2nzziBrm3ibJX6JblNxoww?utm_source=generator"
+        height="152"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+
+    </div>
+
     <button onclick="openLetter()">
       There's More For You 💗
     </button>
@@ -273,9 +293,7 @@ canvas {
         A Little Letter...
       </h2>
 
-      <p>
-        Biyy sayang,
-      </p>
+      <p>Biyy sayang,</p>
 
       <p>
         I don't know what the future holds,
@@ -320,7 +338,8 @@ canvas {
       <div class="heart">♡</div>
 
       <h2 style="color:#ffbad7">
-        Happy New Year,<br>Biyy Sayang!
+        Happy New Year,<br>
+        Biyy Sayang!
       </h2>
 
       <p style="margin-top:25px;font-style:italic">
@@ -332,57 +351,39 @@ canvas {
 
   </div>
 
-  <footer>01 JANUARY 2027 · A NEW BEGINNING</footer>
+  <footer>
+    01 JANUARY 2027 · A NEW BEGINNING
+  </footer>
 
 </section>
 
-<!-- TOMBOL MUSIK -->
-<button class="music" id="musicBtn" onclick="toggleMusic()">
-  🎵 Play Music
-</button>
-
 <script>
 
-const song = document.getElementById("song");
-
 function start() {
+
   document.getElementById("opening").style.display = "none";
+
   document.getElementById("main").style.display = "flex";
 
-  song.play().then(() => {
-    document.getElementById("musicBtn").innerText =
-      "🎵 Pause Music";
-  }).catch(() => {
-    document.getElementById("musicBtn").innerText =
-      "🎵 Play Music";
-  });
-
   launchFireworks();
-}
 
-function toggleMusic() {
-  const btn = document.getElementById("musicBtn");
-
-  if (song.paused) {
-    song.play();
-    btn.innerText = "🎵 Pause Music";
-  } else {
-    song.pause();
-    btn.innerText = "🎵 Play Music";
-  }
 }
 
 function openLetter() {
+
   const letter = document.getElementById("letter");
+
   letter.style.display = "block";
 
   letter.scrollIntoView({
     behavior: "smooth",
     block: "center"
   });
+
 }
 
-// SIMPLE FIREWORKS
+// FIREWORKS ANIMATION
+
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
 
@@ -392,54 +393,73 @@ function resize() {
 }
 
 resize();
+
 window.addEventListener("resize", resize);
 
 let particles = [];
 
 function launchFireworks() {
 
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 8; i++) {
+
     setTimeout(() => {
+
       const x = Math.random() * canvas.width;
       const y = Math.random() * canvas.height * .55;
 
-      for (let j = 0; j < 35; j++) {
+      for (let j = 0; j < 40; j++) {
+
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 4 + 1;
 
         particles.push({
-          x, y,
+          x,
+          y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          life: 70,
-          color: ["#ffbad7","#ffe0ad","#ffffff","#d5b5ff"]
-            [Math.floor(Math.random()*4)]
+          life: 75,
+          color: [
+            "#ffbad7",
+            "#ffe0ad",
+            "#ffffff",
+            "#d5b5ff"
+          ][Math.floor(Math.random() * 4)]
         });
+
       }
-    }, i * 450);
+
+    }, i * 400);
+
   }
+
 }
 
 function animate() {
+
   ctx.clearRect(0,0,canvas.width,canvas.height);
 
-  particles.forEach((p) => {
+  particles.forEach(p => {
+
     p.x += p.vx;
     p.y += p.vy;
     p.vy += .025;
     p.life--;
 
-    ctx.globalAlpha = Math.max(0,p.life/70);
+    ctx.globalAlpha = Math.max(0,p.life / 75);
     ctx.fillStyle = p.color;
+
     ctx.beginPath();
     ctx.arc(p.x,p.y,2,0,Math.PI*2);
     ctx.fill();
+
   });
 
   particles = particles.filter(p => p.life > 0);
+
   ctx.globalAlpha = 1;
 
   requestAnimationFrame(animate);
+
 }
 
 animate();
