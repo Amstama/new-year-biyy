@@ -4,340 +4,494 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy New Year, Biyy ❤️</title>
+<title>For Biyy Sayang ❤️</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
-    font-family: Georgia, serif;
-    color: white;
-    background: linear-gradient(145deg, #080d25, #18234b, #301b45);
-    overflow-x: hidden;
-    text-align: center;
+  font-family: Georgia, serif;
+  background: #090e29;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-.stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      radial-gradient(2px 2px at 20% 30%, white, transparent),
-      radial-gradient(2px 2px at 70% 20%, white, transparent),
-      radial-gradient(2px 2px at 40% 80%, white, transparent),
-      radial-gradient(2px 2px at 90% 65%, white, transparent),
-      radial-gradient(2px 2px at 15% 75%, white, transparent);
-    background-size: 200px 200px;
-    animation: twinkle 4s infinite alternate;
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#f6c8e1 1px, transparent 1px);
+  background-size: 45px 45px, 90px 90px;
+  animation: stars 4s infinite alternate;
 }
 
-@keyframes twinkle {
-    from { opacity: .35; }
-    to { opacity: 1; }
+@keyframes stars {
+  from { opacity: .3; }
+  to { opacity: 1; }
 }
 
-.container {
-    position: relative;
-    z-index: 1;
-    width: min(90%, 650px);
-    margin: auto;
-    padding: 65px 0;
+section {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 30px 22px;
+  text-align: center;
 }
 
-.small {
-    color: #e8c9ff;
-    letter-spacing: 4px;
-    font-size: 12px;
-    margin-bottom: 25px;
+#main {
+  display: none;
+}
+
+.moon {
+  font-size: 75px;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-15px); }
 }
 
 h1 {
-    font-size: clamp(42px, 10vw, 68px);
-    line-height: 1.1;
-    color: #ffe5f3;
-    text-shadow: 0 0 25px #d58bff;
+  color: #ffe0ad;
+  font-size: clamp(34px, 9vw, 55px);
+  margin: 20px 0;
+  text-shadow: 0 0 20px #e9a8d2;
 }
 
 .subtitle {
-    margin-top: 20px;
-    line-height: 1.8;
-    color: #e4ddf5;
-    font-size: 16px;
-}
-
-.heart {
-    font-size: 42px;
-    margin: 25px 0;
-    animation: heartbeat 1.5s infinite;
-}
-
-@keyframes heartbeat {
-    50% { transform: scale(1.2); }
-}
-
-.music {
-    margin: 35px 0;
-    padding: 20px;
-    border: 1px solid #ffffff35;
-    border-radius: 20px;
-    background: #ffffff12;
-    backdrop-filter: blur(10px);
-}
-
-.music h2 {
-    font-size: 20px;
-    margin-bottom: 15px;
-    color: #ffe5f3;
-}
-
-iframe {
-    width: 100%;
-    max-width: 500px;
-    height: 230px;
-    border: none;
-    border-radius: 12px;
+  color: #edc6e8;
+  letter-spacing: 3px;
+  font-size: 11px;
 }
 
 button {
-    border: none;
-    border-radius: 30px;
-    padding: 14px 25px;
-    margin: 15px 5px;
-    background: #e8b5df;
-    color: #28152f;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .3s;
+  padding: 14px 25px;
+  border: 1px solid #ffd0e5;
+  border-radius: 30px;
+  background: linear-gradient(120deg,#f5b7d1,#ffe2b0);
+  color: #27172d;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 15px 5px;
 }
 
-button:hover {
-    transform: scale(1.05);
-    background: #ffd9f3;
+button:active {
+  transform: scale(.95);
 }
 
-.letter {
-    display: none;
-    margin-top: 25px;
-    padding: 25px;
-    background: #ffffff12;
-    border: 1px solid #ffffff35;
-    border-radius: 18px;
-    text-align: left;
-    line-height: 2;
-    color: #f4eafa;
-    animation: appear 1s ease;
+.card {
+  max-width: 480px;
+  width: 100%;
+  padding: 30px 23px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,210,230,.4);
+  border-radius: 22px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 30px #d99bc322;
+}
+
+.name {
+  font-size: 27px;
+  color: #ffbad7;
+  font-style: italic;
+  margin: 15px;
+}
+
+.message {
+  color: #eee3ef;
+  line-height: 2;
+  font-size: 15px;
+}
+
+.message p {
+  margin-bottom: 20px;
+}
+
+.divider {
+  width: 80px;
+  height: 1px;
+  background: #f7c6a2;
+  margin: 25px auto;
+}
+
+#letter {
+  display: none;
+  margin-top: 25px;
+  animation: appear 1.5s ease;
 }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.letter h2 {
-    text-align: center;
-    color: #ffd8f0;
-    margin-bottom: 20px;
+.countdown {
+  color: #ffcfdf;
+  font-size: 20px;
+  margin: 25px 0;
+  letter-spacing: 3px;
 }
 
-.signature {
-    text-align: right;
-    margin-top: 25px;
-    color: #ffd8f0;
+.music {
+  position: fixed;
+  z-index: 10;
+  bottom: 18px;
+  right: 15px;
+  background: #f5c5dc;
+  padding: 12px 17px;
+  border-radius: 30px;
+  font-size: 12px;
 }
 
 footer {
-    margin-top: 55px;
-    color: #c9b9dc;
-    font-size: 13px;
-    line-height: 1.8;
+  color: #c5a8d5;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 35px;
 }
 
-.firework {
-    position: fixed;
-    pointer-events: none;
-    z-index: 5;
-    font-size: 25px;
-    animation: explode 1.5s forwards;
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
 }
 
-@keyframes explode {
-    0% {
-        opacity: 1;
-        transform: scale(.3) translateY(0);
-    }
-    100% {
-        opacity: 0;
-        transform: scale(2) translateY(-120px);
-    }
+.heart {
+  font-size: 27px;
+  color: #ffb5d2;
+  margin: 20px;
+}
+
+/* YOUTUBE PLAYER */
+#youtubePlayer {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  bottom: 0;
+  left: 0;
 }
 </style>
 </head>
 
 <body>
 
-<div class="stars"></div>
+<div id="stars"></div>
+<canvas id="fireworks"></canvas>
 
-<main class="container">
+<!-- YOUTUBE PLAYER -->
+<div id="youtubePlayer"></div>
 
-    <p class="small">A LITTLE MESSAGE FOR YOU</p>
+<!-- HALAMAN PEMBUKA -->
+<section id="opening">
 
-    <h1>Happy<br>New Year!</h1>
+  <div class="moon">🌙</div>
 
-    <div class="heart">❤️</div>
+  <p class="subtitle">A LITTLE SURPRISE FOR SOMEONE SPECIAL</p>
 
-    <p class="subtitle">
-        365 hari telah berlalu,<br>
-        dan sekarang kita kembali membuka<br>
-        lembaran baru.
-        <br><br>
-        Welcome to 2027, my dear Biyy.
-    </p>
+  <h1>Hello, Biyy Sayang</h1>
 
-    <section class="music">
-        <h2>🎵 A Song For You</h2>
+  <p style="color:#e9cce9;line-height:2">
+    Before the year begins,<br>
+    there's something I want you to read.
+  </p>
 
-        <iframe
-            src="https://www.youtube-nocookie.com/embed/rJf2lECik7g"
-            title="Lilin Kecil"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-        </iframe>
+  <div style="margin-top:30px">
+    <button onclick="start()">Open Your Surprise 💌</button>
+  </div>
 
-        <p style="font-size:12px; color:#d8cce7; margin-top:12px;">
-            Take a moment and enjoy the music.
-        </p>
-    </section>
+  <footer>MADE WITH LOVE · 2027</footer>
 
-    <p class="subtitle">
-        There's something I want you to read...
-    </p>
+</section>
+
+<!-- HALAMAN UTAMA -->
+<section id="main">
+
+  <div class="moon">🌙</div>
+
+  <p class="subtitle">A NEW CHAPTER BEGINS</p>
+
+  <h1>Happy New Year<br>2027</h1>
+
+  <div class="card">
+
+    <div class="name">For Biyy Sayang ❤️</div>
+
+    <div class="divider"></div>
+
+    <div class="message">
+
+      <p>
+        Another year has passed, and another
+        beautiful chapter is about to begin.
+      </p>
+
+      <p>
+        Biyy sayang, selamat tahun baru.
+        Terima kasih sudah menjadi bagian
+        dari cerita di tahun sebelumnya.
+      </p>
+
+      <p>
+        Aku tahu tidak semua hari berjalan
+        sesuai dengan apa yang kita harapkan.
+        Ada hari yang menyenangkan,
+        ada juga hari yang terasa berat.
+      </p>
+
+      <p>
+        But through it all, I hope you know
+        that your happiness will always
+        be something worth wishing for.
+      </p>
+
+      <p>
+        Semoga di tahun ini kamu diberikan
+        kesehatan, ketenangan, kebahagiaan,
+        dan banyak kesempatan untuk
+        mewujudkan semua impianmu.
+      </p>
+
+    </div>
+
+    <div class="divider"></div>
 
     <button onclick="openLetter()">
-        Open Your Letter 💌
+      There's More For You 💗
     </button>
 
-    <section class="letter" id="letter">
+    <div id="letter" class="message">
 
-        <h2>Dear Biyy,</h2>
+      <div class="divider"></div>
 
-        <p>
-            Happy New Year, Biyy.
-        </p>
+      <h2 style="color:#ffbad7;margin-bottom:20px">
+        A Little Letter...
+      </h2>
 
-        <p>
-            Another year has arrived, bringing with it
-            new stories, new experiences, and perhaps
-            things we never expected.
-        </p>
+      <p>
+        Biyy sayang,
+      </p>
 
-        <p>
-            Before anything else, I want to say thank you.
-            Thank you for every little moment, every
-            conversation, every laugh, and every memory
-            that became part of my year.
-        </p>
+      <p>
+        I don't know what the future holds,
+        and I don't know how every chapter
+        of this new year will unfold.
+      </p>
 
-        <p>
-            I know that not everything has been easy.
-            There were moments when we misunderstood
-            each other, moments when words were difficult
-            to say, and moments when things didn't go
-            the way we hoped.
-        </p>
+      <p>
+        But one thing I sincerely wish for
+        is that life treats you kindly.
+        I hope you never lose the little
+        things that make you happy.
+      </p>
 
-        <p>
-            But I hope this new year brings you gentler
-            days, a peaceful heart, good health, and
-            countless reasons to smile.
-        </p>
+      <p>
+        Jangan terlalu keras sama diri sendiri,
+        ya. Kamu juga berhak mendapatkan
+        waktu untuk beristirahat, menikmati
+        hidup, dan merayakan setiap pencapaian
+        kecil yang berhasil kamu raih.
+      </p>
 
-        <p>
-            Please keep chasing your dreams.
-            Be proud of every little step you take.
-            And whenever life gets difficult,
-            I hope you remember that you deserve
-            kindness and happiness too.
-        </p>
+      <p>
+        Thank you for all the memories,
+        the conversations, and every little
+        moment that became part of my story.
+      </p>
 
-        <p>
-            I don't know exactly what this year will bring,
-            but I sincerely hope it holds beautiful things
-            for you.
-        </p>
+      <p>
+        If there's one thing I want to say
+        before this year begins, it's this:
+        I hope you find happiness in places
+        you never expected.
+      </p>
 
-        <p>
-            Here's to another chapter, to growing,
-            learning, and making memories worth keeping.
-        </p>
+      <p>
+        May this year bring you beautiful
+        beginnings, peaceful days,
+        and countless reasons to smile.
+      </p>
 
-        <p>
-            Happy New Year, Biyy.
-            May 2027 be kind to you. ❤️
-        </p>
+      <div class="heart">♡</div>
 
-        <div class="signature">
-            With love,<br>
-            Asta.
-        </div>
+      <h2 style="color:#ffbad7">
+        Happy New Year,<br>Biyy Sayang!
+      </h2>
 
-    </section>
+      <p style="margin-top:25px;font-style:italic">
+        With love, from someone<br>
+        who wishes you all the best.
+      </p>
 
-    <footer>
-        Made with love, just for you. ✨<br>
-        2027 — A new chapter begins.
-    </footer>
+    </div>
 
-</main>
+  </div>
+
+  <footer>01 JANUARY 2027 · A NEW BEGINNING</footer>
+
+</section>
+
+<!-- TOMBOL MUSIK -->
+<button class="music" id="musicBtn" onclick="toggleMusic()">
+  🎵 Play Music
+</button>
 
 <script>
+
+// YOUTUBE PLAYER
+let player;
+let playerReady = false;
+let isPlaying = false;
+
+const musicBtn = document.getElementById("musicBtn");
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player("youtubePlayer", {
+    height: "1",
+    width: "1",
+    videoId: "rJf2lECik7g",
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      playsinline: 1,
+      rel: 0
+    },
+    events: {
+      onReady: function() {
+        playerReady = true;
+      },
+      onStateChange: function(event) {
+        if (event.data === YT.PlayerState.PLAYING) {
+          isPlaying = true;
+          musicBtn.innerText = "🎵 Pause Music";
+        }
+
+        if (
+          event.data === YT.PlayerState.PAUSED ||
+          event.data === YT.PlayerState.ENDED
+        ) {
+          isPlaying = false;
+          musicBtn.innerText = "🎵 Play Music";
+        }
+      }
+    }
+  });
+}
+
+function start() {
+  document.getElementById("opening").style.display = "none";
+  document.getElementById("main").style.display = "flex";
+
+  if (playerReady) {
+    player.playVideo();
+  }
+
+  launchFireworks();
+}
+
+function toggleMusic() {
+  if (!playerReady) {
+    musicBtn.innerText = "⏳ Loading Music...";
+    return;
+  }
+
+  if (isPlaying) {
+    player.pauseVideo();
+  } else {
+    player.playVideo();
+  }
+}
+
 function openLetter() {
-    const letter = document.getElementById("letter");
+  const letter = document.getElementById("letter");
+  letter.style.display = "block";
 
-    if (letter.style.display === "block") {
-        letter.style.display = "none";
-    } else {
-        letter.style.display = "block";
-        letter.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
+  letter.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+// SIMPLE FIREWORKS
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+let particles = [];
+
+function launchFireworks() {
+
+  for (let i = 0; i < 7; i++) {
+    setTimeout(() => {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height * .55;
+
+      for (let j = 0; j < 35; j++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 1;
+
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 70,
+          color: ["#ffbad7","#ffe0ad","#ffffff","#d5b5ff"]
+            [Math.floor(Math.random()*4)]
         });
-        fireworks();
-    }
+      }
+    }, i * 450);
+  }
 }
 
-function fireworks() {
-    const symbols = ["✨", "💖", "🎆", "⭐", "🌟"];
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
 
-    for (let i = 0; i < 25; i++) {
-        const firework = document.createElement("div");
-        firework.className = "firework";
-        firework.innerText =
-            symbols[Math.floor(Math.random() * symbols.length)];
+  particles.forEach((p) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .025;
+    p.life--;
 
-        firework.style.left = Math.random() * 100 + "vw";
-        firework.style.top = (40 + Math.random() * 50) + "vh";
+    ctx.globalAlpha = Math.max(0,p.life/70);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,2,0,Math.PI*2);
+    ctx.fill();
+  });
 
-        document.body.appendChild(firework);
+  particles = particles.filter(p => p.life > 0);
+  ctx.globalAlpha = 1;
 
-        setTimeout(() => {
-            firework.remove();
-        }, 1600);
-    }
+  requestAnimationFrame(animate);
 }
+
+animate();
+
 </script>
+
+<!-- YOUTUBE API -->
+<script src="https://www.youtube.com/iframe_api"></script>
 
 </body>
 </html>
